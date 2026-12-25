@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terracotta · Ventas 2025 y 2026</title>
+<title>Terracotta · Comparador de ventas</title>
 <style>
 :root{color-scheme:light;--bg:#f4efe7;--paper:#fffdf9;--ink:#28221e;--muted:#665c55;--line:#e4d8cb;--past:#67777a;--now:#a64028;--positive:#38604d;--negative:#a03c32;--soft:#f4e3d8;--shadow:0 12px 30px rgba(58,38,26,.07)}
 *{box-sizing:border-box}
@@ -16,6 +16,7 @@ h2{font-size:1.75rem;line-height:1.12;letter-spacing:-.025em}
 .hero{background:#30251f;color:#fff4e8;padding:36px 40px;border-radius:20px;box-shadow:var(--shadow);border-bottom:5px solid #b75a3f}
 .brand{font-size:.77rem;letter-spacing:.21em;font-weight:700;color:#f6bfaa;text-transform:uppercase;margin-bottom:12px}
 .period{color:#f4dccc;margin-top:12px;font-size:.95rem}
+.year-fields{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:18px}.year-fields label{display:flex;align-items:center;gap:8px;font-size:.95rem}.year-fields select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 8px;min-height:36px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
 .card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);min-width:0}
 .card{padding:20px 21px}.card h2{font:650 .95rem/1.35 "Segoe UI",system-ui,sans-serif}
@@ -68,8 +69,12 @@ footer code{overflow-wrap:anywhere}
 <main>
 <header class="hero">
   <p class="brand">Terracotta · Valladolid</p>
-  <h1>Ventas 2025 y 2026</h1>
-  <p class="period">Del 1 de enero al 21 de diciembre de cada año · MyChefTool</p>
+  <h1>Comparador de ventas</h1>
+  <p class="period" id="panel-period"></p>
+  <div class="year-fields">
+    <label for="year-base">Año base <select id="year-base"></select></label>
+    <label for="year-compare">Comparar con <select id="year-compare"></select></label>
+  </div>
 </header>
 
 <section class="grid" id="cards" aria-label="Indicadores acumulados"></section>
@@ -77,7 +82,7 @@ footer code{overflow-wrap:anywhere}
 
 <div class="split">
 <section class="panel" aria-labelledby="monthly-title">
-  <header><h2 id="monthly-title">Mes a mes</h2><p class="sub">Diciembre llega hasta el día 21 en ambos años.</p></header>
+  <header><h2 id="monthly-title">Mes a mes</h2><p class="sub"><span id="monthly-cut"></span></p></header>
   <div class="switch" id="month-buttons" role="group" aria-label="Indicador mensual"></div>
   <div class="legend"><span><i class="marker"></i>2025</span><span><i class="marker next"></i>2026</span></div>
   <div class="months" id="months" aria-live="polite"></div>
@@ -91,7 +96,7 @@ footer code{overflow-wrap:anywhere}
     <summary>Tickets y ticket medio por franja</summary>
     <div class="table-wrap">
       <table id="slot-table" aria-label="Tickets y ticket medio por franja">
-        <thead><tr><th scope="col">Franja</th><th scope="col">Tickets<br>2025 / 2026</th><th scope="col">Ticket medio<br>2025 / 2026</th></tr></thead>
+        <thead><tr><th scope="col">Franja</th><th scope="col">Tickets<br><span class="table-years"></span></th><th scope="col">Ticket medio<br><span class="table-years"></span></th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -108,29 +113,32 @@ footer code{overflow-wrap:anywhere}
 <footer>
 <details>
   <summary>Fuente y criterios de cálculo</summary>
-  <p>MyChefTool · archivo de tickets de Terracotta. Se cotejaron los 710 archivos diarios del periodo y cuatro archivos de fechas limítrofes para asignar los tickets al día local.</p>
+  <p>MyChefTool · archivo de tickets de Terracotta. La fecha y la hora corresponden al registro local del ticket en Valladolid.</p>
   <p>Ventas = suma de importes de tickets cerrados y sin pagos pendientes, con IVA, descontando las propinas y aplicando los importes negativos. El ticket medio divide esas ventas entre todos los tickets incluidos, también los de importe cero y negativo. Las franjas siguen el informe comercial previo y se asignan con el instante del ticket convertido a Europe/Madrid.</p>
   <p id="method"></p>
 </details>
 </footer>
 <noscript><p>Activa JavaScript para ver los indicadores y gráficos de este archivo local.</p></noscript>
 </main>
-<script id="panel-data" type="application/json">{"years":{"2025":{"total":{"net":9090260,"tickets":16599},"months":[{"net":750510,"tickets":1580},{"net":399830,"tickets":988},{"net":646480,"tickets":1261},{"net":749860,"tickets":1239},{"net":800280,"tickets":1411},{"net":870810,"tickets":1571},{"net":1046640,"tickets":1721},{"net":433110,"tickets":719},{"net":888540,"tickets":1600},{"net":913460,"tickets":1623},{"net":909190,"tickets":1639},{"net":681550,"tickets":1247}],"hours":[{"net":2900,"tickets":1},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":21330,"tickets":98},{"net":471440,"tickets":1271},{"net":1145620,"tickets":2364},{"net":2096650,"tickets":3709},{"net":2380140,"tickets":4156},{"net":1685890,"tickets":3092},{"net":681320,"tickets":1075},{"net":260170,"tickets":313},{"net":20440,"tickets":23},{"net":12690,"tickets":17},{"net":47390,"tickets":94},{"net":101460,"tickets":179},{"net":92340,"tickets":127},{"net":65480,"tickets":76},{"net":5000,"tickets":4},{"net":0,"tickets":0}],"slots":[{"net":495670,"tickets":1370},{"net":5622410,"tickets":10229},{"net":2627380,"tickets":4480},{"net":344800,"tickets":520}],"coverage":{"with_reference":355,"no_reference":0}},"2026":{"total":{"net":11660770,"tickets":19622},"months":[{"net":1119480,"tickets":1921},{"net":880250,"tickets":1454},{"net":909290,"tickets":1602},{"net":943350,"tickets":1611},{"net":1070260,"tickets":1793},{"net":1137740,"tickets":1937},{"net":1136310,"tickets":1898},{"net":535890,"tickets":852},{"net":1182000,"tickets":1886},{"net":1088510,"tickets":1867},{"net":961680,"tickets":1603},{"net":696010,"tickets":1198}],"hours":[{"net":1530,"tickets":3},{"net":9500,"tickets":2},{"net":31400,"tickets":8},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":17320,"tickets":82},{"net":455740,"tickets":1038},{"net":1401260,"tickets":2555},{"net":2698750,"tickets":4369},{"net":2736100,"tickets":4546},{"net":1773480,"tickets":3269},{"net":940490,"tickets":1513},{"net":551670,"tickets":705},{"net":99450,"tickets":67},{"net":3960,"tickets":10},{"net":116330,"tickets":267},{"net":219070,"tickets":400},{"net":271020,"tickets":428},{"net":262790,"tickets":341},{"net":35150,"tickets":14},{"net":35760,"tickets":5}],"slots":[{"net":515490,"tickets":1133},{"net":6836110,"tickets":11470},{"net":3265640,"tickets":5487},{"net":1043530,"tickets":1532}],"coverage":{"with_reference":283,"no_reference":72}}},"matched_reference":{"totals":{"2025":{"net":6932240,"tickets":12667},"2026":{"net":9273920,"tickets":15583}}}}</script>
+<script id="panel-data" type="application/json">{"cutoff":"2026-12-24","years":{"2023":{"total":{"net":9242228,"tickets":18679},"months":[{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":151400,"tickets":198},{"net":851129,"tickets":1832},{"net":1201423,"tickets":2446},{"net":1186791,"tickets":2594},{"net":752925,"tickets":1427},{"net":1457850,"tickets":2933},{"net":1223450,"tickets":2873},{"net":1245500,"tickets":2396},{"net":1171760,"tickets":1980}],"hours":[{"net":88790,"tickets":10},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":52680,"tickets":216},{"net":352761,"tickets":1194},{"net":577070,"tickets":1522},{"net":1042324,"tickets":2545},{"net":1201759,"tickets":2674},{"net":980731,"tickets":2054},{"net":619130,"tickets":1110},{"net":452303,"tickets":692},{"net":522644,"tickets":1037},{"net":459657,"tickets":1102},{"net":523374,"tickets":1049},{"net":568764,"tickets":1184},{"net":831247,"tickets":1189},{"net":622446,"tickets":790},{"net":259190,"tickets":238},{"net":87358,"tickets":73}],"slots":[{"net":494231,"tickets":1420},{"net":2821153,"tickets":6741},{"net":2052164,"tickets":3856},{"net":3874680,"tickets":6662}],"coverage":{"files":358,"expected":358,"no_reference":0,"first_ticket":"2023-04-28"}},"2024":{"total":{"net":13612745,"tickets":27335},"months":[{"net":1163110,"tickets":2588},{"net":1082720,"tickets":2365},{"net":1063020,"tickets":2276},{"net":1229665,"tickets":2525},{"net":1367870,"tickets":2749},{"net":1435580,"tickets":2569},{"net":1453400,"tickets":2657},{"net":799530,"tickets":1470},{"net":1489110,"tickets":2713},{"net":1243400,"tickets":2640},{"net":677080,"tickets":1521},{"net":608260,"tickets":1262}],"hours":[{"net":5120,"tickets":5},{"net":200,"tickets":1},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":13230,"tickets":68},{"net":502060,"tickets":1684},{"net":1007500,"tickets":2572},{"net":1885990,"tickets":4137},{"net":2013210,"tickets":4190},{"net":1660590,"tickets":3328},{"net":941360,"tickets":1628},{"net":682460,"tickets":1046},{"net":490397,"tickets":1248},{"net":454200,"tickets":1234},{"net":570040,"tickets":1380},{"net":832280,"tickets":1622},{"net":1041388,"tickets":1684},{"net":897500,"tickets":1077},{"net":477000,"tickets":362},{"net":138220,"tickets":69}],"slots":[{"net":520610,"tickets":1758},{"net":4906700,"tickets":10899},{"net":3284410,"tickets":6002},{"net":4901025,"tickets":8676}],"coverage":{"files":359,"expected":359,"no_reference":0,"first_ticket":"2024-01-02"}},"2025":{"total":{"net":9277890,"tickets":16871},"months":[{"net":750510,"tickets":1580},{"net":399830,"tickets":988},{"net":646480,"tickets":1261},{"net":749860,"tickets":1239},{"net":800280,"tickets":1411},{"net":870810,"tickets":1571},{"net":1046640,"tickets":1721},{"net":433110,"tickets":719},{"net":888540,"tickets":1600},{"net":913460,"tickets":1623},{"net":909190,"tickets":1639},{"net":869180,"tickets":1519}],"hours":[{"net":2900,"tickets":1},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":21690,"tickets":100},{"net":479310,"tickets":1281},{"net":1162880,"tickets":2396},{"net":2129520,"tickets":3751},{"net":2422810,"tickets":4225},{"net":1705750,"tickets":3129},{"net":700070,"tickets":1096},{"net":269760,"tickets":322},{"net":26930,"tickets":27},{"net":12690,"tickets":17},{"net":54200,"tickets":106},{"net":110680,"tickets":194},{"net":105240,"tickets":141},{"net":68460,"tickets":81},{"net":5000,"tickets":4},{"net":0,"tickets":0}],"slots":[{"net":503900,"tickets":1382},{"net":5715210,"tickets":10372},{"net":2675580,"tickets":4547},{"net":383200,"tickets":570}],"coverage":{"files":358,"expected":358,"no_reference":0,"first_ticket":"2025-01-02"}},"2026":{"total":{"net":11847150,"tickets":19900},"months":[{"net":1119480,"tickets":1921},{"net":880250,"tickets":1454},{"net":909290,"tickets":1602},{"net":943350,"tickets":1611},{"net":1070260,"tickets":1793},{"net":1137740,"tickets":1937},{"net":1136310,"tickets":1898},{"net":535890,"tickets":852},{"net":1182000,"tickets":1886},{"net":1088510,"tickets":1867},{"net":961680,"tickets":1603},{"net":882390,"tickets":1476}],"hours":[{"net":1530,"tickets":3},{"net":9500,"tickets":2},{"net":31400,"tickets":8},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":0,"tickets":0},{"net":17320,"tickets":82},{"net":460300,"tickets":1050},{"net":1416890,"tickets":2581},{"net":2745820,"tickets":4429},{"net":2771070,"tickets":4592},{"net":1803640,"tickets":3317},{"net":947370,"tickets":1533},{"net":564300,"tickets":711},{"net":99450,"tickets":67},{"net":3960,"tickets":10},{"net":119890,"tickets":280},{"net":236660,"tickets":428},{"net":283010,"tickets":444},{"net":264130,"tickets":344},{"net":35150,"tickets":14},{"net":35760,"tickets":5}],"slots":[{"net":520050,"tickets":1145},{"net":6933780,"tickets":11602},{"net":3315310,"tickets":5561},{"net":1078010,"tickets":1592}],"coverage":{"files":358,"expected":358,"no_reference":75,"first_ticket":"2026-01-02"}}},"paired":{"2023-2024":{"days":358,"totals":{"2023":{"net":9242228},"2024":{"net":13575865}}},"2023-2025":{"days":358,"totals":{"2023":{"net":9242228},"2025":{"net":9277890}}},"2023-2026":{"days":283,"totals":{"2023":{"net":6027248},"2026":{"net":9273920}}},"2024-2025":{"days":358,"totals":{"2024":{"net":13575865},"2025":{"net":9277890}}},"2024-2026":{"days":283,"totals":{"2024":{"net":11462935},"2026":{"net":9273920}}},"2025-2026":{"days":283,"totals":{"2025":{"net":6932240},"2026":{"net":9273920}}}}}</script>
 <script>
 "use strict";
+
 const data = JSON.parse(document.getElementById("panel-data").textContent);
-const prev = data.years["2025"];
-const curr = data.years["2026"];
+const yearKeys = Object.keys(data.years).filter(year => /^\d{4}$/.test(year)).sort();
+if (yearKeys.length < 4) throw new Error("Se requieren al menos cuatro años.");
+
 const euro = new Intl.NumberFormat("es-ES", {style:"currency",currency:"EUR",minimumFractionDigits:2});
 const wholeEuro = new Intl.NumberFormat("es-ES", {style:"currency",currency:"EUR",maximumFractionDigits:0});
 const count = new Intl.NumberFormat("es-ES");
 const pct = new Intl.NumberFormat("es-ES",{style:"percent",maximumFractionDigits:1,minimumFractionDigits:1});
+const date = new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"});
 const cash = row => row.net / 100;
 const average = row => row.tickets ? cash(row) / row.tickets : null;
 const metric = {
-  sales: {label:"Ventas", value:cash, detail:euro, axis:wholeEuro},
-  average: {label:"Ticket medio", value:average, detail:euro, axis:euro},
-  tickets: {label:"Tickets", value:row => row.tickets, detail:count, axis:count}
+  sales: {label:"Ventas",value:cash,detail:euro,axis:wholeEuro},
+  average: {label:"Ticket medio",value:average,detail:euro,axis:euro},
+  tickets: {label:"Tickets",value:row => row.tickets,detail:count,axis:count}
 };
 const months = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 const slots = [
@@ -139,67 +147,269 @@ const slots = [
   ["Comida","13:00–15:59"],
   ["Tarde","Desde las 16:00"]
 ];
-const hourly = prev.hours.map((_, hour) => hour).filter(hour => prev.hours[hour].tickets || curr.hours[hour].tickets);
-const fmt = (format,value) => value === null ? "—" : format.format(value);
-function variation(now, past) {
-  if (!past || now === null) return "—";
+const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[char]));
+const fmt = (format,value) => value === null || !Number.isFinite(value) ? "—" : format.format(value);
+const formatDate = value => {
+  if (!value) return "—";
+  const parsed = new Date(value + "T00:00:00Z");
+  return Number.isNaN(parsed.getTime()) ? "—" : date.format(parsed);
+};
+const iso = value => {
+  if (!value) return null;
+  const parsed = new Date(value + "T00:00:00Z");
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toISOString().slice(0,10);
+};
+const variation = (now,past) => {
+  if (past === null || past === undefined || now === null || !Number.isFinite(now) || !Number.isFinite(past) || past === 0) return "—";
   const delta = now / past - 1;
   return (delta > 0 ? "+" : "") + pct.format(delta);
+};
+const change = (now,past) => {
+  const delta = variation(now,past);
+  const direction = delta === "—" ? "" : now < past ? "down" : "up";
+  return '<span class="change '+(direction === "up" ? "" : direction)+'">'+delta+'</span>';
+};
+const set = (id,html) => {
+  const element = document.getElementById(id);
+  if (element) element.innerHTML = html;
+};
+const setText = (id,text) => {
+  const element = document.getElementById(id);
+  if (element) element.textContent = text;
+};
+const get = id => document.getElementById(id);
+const getYear = year => data.years[year];
+const pairKey = (a,b) => [a,b].sort().join("-");
+const pairData = (a,b) => {
+  const key = pairKey(a,b);
+  const entry = data.paired && data.paired[key];
+  return entry ? entry : {days:0,totals:{}};
+};
+const safeYear = year => escapeHTML(/^\d{4}$/.test(year) ? year : "");
+const baseSelect = get("year-base");
+const compareSelect = get("year-compare");
+const latest = yearKeys[yearKeys.length - 1];
+const defaultBase = yearKeys[yearKeys.length - 2];
+
+if (baseSelect && compareSelect) {
+  for (const select of [baseSelect, compareSelect]) {
+    select.innerHTML = "";
+    for (const year of yearKeys) {
+      select.add(new Option(year, year));
+    }
+  }
+
+  baseSelect.value = defaultBase;
+  compareSelect.value = latest;
+
+  const updateDisabledOptions = () => {
+    for (const option of baseSelect.options) {
+      option.disabled = option.value === compareSelect.value;
+    }
+    for (const option of compareSelect.options) {
+      option.disabled = option.value === baseSelect.value;
+    }
+  };
+
+  baseSelect.addEventListener("change", () => {
+    updateDisabledOptions();
+    render();
+  });
+
+  compareSelect.addEventListener("change", () => {
+    updateDisabledOptions();
+    render();
+  });
+
+  updateDisabledOptions();
 }
-function change(now, past) {
-  return '<span class="change '+(now < past ? "down" : "")+'">'+variation(now,past)+'</span>';
-}
-function set(id, html) {
-  document.getElementById(id).innerHTML = html;
-}
-function chart(rows, key, destination) {
+
+const selectedYears = () => {
+  const base = baseSelect && yearKeys.includes(baseSelect.value) ? baseSelect.value : defaultBase;
+  const compare = compareSelect && yearKeys.includes(compareSelect.value) ? compareSelect.value : latest;
+  return [base, compare];
+};
+
+const chart = (rows, key, destination, base, compare) => {
   const spec = metric[key];
-  const max = Math.max(1, ...rows.flatMap(row => [spec.value(row.past) || 0, spec.value(row.now) || 0]));
+  const max = Math.max(
+    1,
+    ...rows.flatMap(row => [
+      spec.value(row.past) || 0,
+      spec.value(row.now) || 0
+    ])
+  );
+
   const bar = (record, year, isCurrent) => {
     const value = spec.value(record);
     const exact = fmt(spec.detail, value);
     const width = Math.max(0, (value || 0) / max * 100);
-    return '<div class="bar-line" title="'+year+' · '+exact+'"><div class="track" aria-hidden="true"><i class="bar '+(isCurrent?"now":"")+'" style="width:'+width+'%"></i></div><span aria-label="'+year+' · '+exact+'">'+fmt(spec.axis,value)+'</span></div>';
+    return '<div class="bar-line" title="' + safeYear(year) + ' · ' + exact + '">' +
+      '<div class="track" aria-hidden="true"><i class="bar ' + (isCurrent ? "now" : "") +
+      '" style="width:' + width + '%"></i></div>' +
+      '<span aria-label="' + safeYear(year) + ' · ' + exact + '">' + fmt(spec.axis, value) + '</span></div>';
   };
+
   set(destination, rows.map(row =>
-    '<div class="bar-row"><span class="label">'+row.label+'</span><div class="pair">'+bar(row.past,2025,false)+bar(row.now,2026,true)+'</div></div>'
+    '<div class="bar-row"><span class="label">' + escapeHTML(row.label) + '</span><div class="pair">' +
+    bar(row.past, base, false) +
+    bar(row.now, compare, true) +
+    '</div></div>'
   ).join(""));
-}
-function controls(id, rows, destination) {
-  const group = document.getElementById(id);
-  group.innerHTML = Object.entries(metric).map(([key,spec]) =>
-    '<button type="button" data-metric="'+key+'" aria-pressed="'+(key==="sales")+'">'+spec.label+'</button>'
+};
+
+const controls = (id, rows, destination, base, compare) => {
+  const group = get(id);
+  if (!group) return;
+
+  const selectedButton = group.querySelector('[aria-pressed="true"]');
+  const selectedMetric = selectedButton ? selectedButton.dataset.metric : "sales";
+
+  group.innerHTML = Object.entries(metric).map(([key, spec]) =>
+    '<button type="button" data-metric="' + key + '" aria-pressed="' +
+    (key === selectedMetric) + '">' + spec.label + '</button>'
   ).join("");
-  group.addEventListener("click", event => {
+
+  group.onclick = event => {
     const button = event.target.closest("button");
     if (!button) return;
-    for (const other of group.querySelectorAll("button")) other.setAttribute("aria-pressed", other === button);
-    chart(rows, button.dataset.metric, destination);
+    for (const other of group.querySelectorAll("button")) {
+      other.setAttribute("aria-pressed", other === button);
+    }
+    chart(rows, button.dataset.metric, destination, base, compare);
+  };
+
+  chart(rows, selectedMetric, destination, base, compare);
+};
+
+const updatePeriod = (base, compare) => {
+  const heading = document.querySelector("h1");
+  if (heading) {
+    heading.textContent = "Ventas " + base + " y " + compare;
+  }
+
+  const cutoff = data.cutoff ? formatDate(data.cutoff) : "—";
+  const monthlyCut = get("monthly-cut");
+  if (monthlyCut) {
+    monthlyCut.textContent = "Corte compartido: " + cutoff;
+  }
+
+  const panelPeriod = get("panel-period");
+  if (panelPeriod) {
+    const isLeapDayCut = data.cutoff && iso(data.cutoff).slice(5) === "02-29";
+    panelPeriod.textContent = "Ventas " + base + " y " + compare +
+      (isLeapDayCut ? " · corte del 29 de febrero: el año seleccionado se corta el 28 de febrero" : "");
+  }
+
+  document.title = "Ventas " + base + " y " + compare;
+};
+
+const updateLegends = (base, compare) => {
+  document.querySelectorAll(".legend").forEach(legend => {
+    legend.querySelectorAll("span").forEach(span => {
+      const markers = span.querySelectorAll(".marker");
+      const baseMarker = span.querySelector(".marker:not(.next)");
+      const currentMarker = span.querySelector(".marker.next");
+
+      if (baseMarker && baseMarker.nextSibling) {
+        baseMarker.nextSibling.nodeValue = " " + base + " ";
+      }
+      if (currentMarker && currentMarker.nextSibling) {
+        currentMarker.nextSibling.nodeValue = " " + compare + " ";
+      }
+
+      if (markers.length === 0) return;
+    });
   });
-  chart(rows, "sales", destination);
-}
-set("cards", Object.values(metric).map(spec => {
-  const a = spec.value(prev.total), b = spec.value(curr.total);
-  return '<article class="card"><h2>'+spec.label+'</h2><strong class="figure">'+fmt(spec.detail,b)+'</strong><p class="compare"><span class="previous">2025 · '+fmt(spec.detail,a)+'</span>'+change(b,a)+'</p></article>';
-}).join(""));
-const paired = data.matched_reference.totals;
-set("coverage", '<p><strong>Cobertura de caja.</strong> 2026 incluye '+curr.coverage.no_reference+' días con importes procedentes solo de los tickets (11/10–21/12). 2025 tiene total de referencia en los 355 días.</p><p><strong>Tramo con referencia en ambos años, hasta el 10/10.</strong> '+euro.format(cash(paired["2026"]))+' frente a '+euro.format(cash(paired["2025"]))+' en ventas · '+change(cash(paired["2026"]),cash(paired["2025"]))+'.</p>');
-controls("month-buttons", months.map((label,i)=>({label,past:prev.months[i],now:curr.months[i]})), "months");
-controls("hour-buttons", hourly.map(i=>({label:String(i).padStart(2,"0")+":00",past:prev.hours[i],now:curr.hours[i]})), "hours");
-const ceiling = Math.max(...prev.slots.map(cash),...curr.slots.map(cash));
-set("slots", slots.map(([name,time],i)=>{
-  const a=cash(prev.slots[i]), b=cash(curr.slots[i]);
-  return '<div class="slot"><div class="compare"><strong>'+name+'</strong><span class="previous">'+time+'</span>'+change(b,a)+'</div><div class="pair">'
-  +[a,b].map((value,n)=>'<div class="bar-line"><div class="track" aria-hidden="true"><i class="bar '+(n?"now":"")+'" style="width:'+Math.max(0,value/ceiling*100)+'%"></i></div><span aria-label="'+(2025+n)+' · '+euro.format(value)+'">'+euro.format(value)+'</span></div>').join("")+'</div></div>';
-}).join(""));
-const shares = pct.format(cash(curr.slots[1])/cash(curr.total));
-const gain = cash(curr.slots[1])-cash(prev.slots[1]);
-set("slot-note", '<strong>Media mañana</strong> sigue liderando con el '+shares+' de las ventas de 2026 y '+euro.format(gain)+' más que en 2025. <strong>La tarde</strong> aporta '+euro.format(cash(curr.slots[3])-cash(prev.slots[3]))+' adicionales.');
-document.querySelector("#slot-table tbody").innerHTML=slots.map(([name,time],i)=>{
-  const a = prev.slots[i], b = curr.slots[i];
-  return '<tr><th scope="row">'+name+'<span class="slot-time">'+time+'</span></th><td>'+count.format(a.tickets)+' / '+count.format(b.tickets)+'</td><td>'+fmt(euro,average(a))+' / '+fmt(euro,average(b))+'</td></tr>';
-}).join("");
-set("method", "Los totales de los 355 días de 2025 y los primeros 283 de 2026 coinciden con la referencia de MyChefTool por fecha del archivo tras descontar las propinas. Los 72 días desde el 11/10 figuran sin conciliación en la selección vigente del colector. Para el 12/10 se usaron los 45 tickets de la versión posterior del colector local; el archivo de MF3 conserva 3. Corte de datos: 22/12/2026.");
+
+  document.querySelectorAll(".table-years").forEach((span, index) => {
+    span.textContent = index === 0 ? base : compare;
+  });
+};
+
+const render = () => {
+  const [base,compare] = selectedYears();
+  const prev = getYear(base);
+  const curr = getYear(compare);
+  if (!prev || !curr) return;
+  updatePeriod(base,compare);
+  updateLegends(base,compare);
+
+  set("cards",Object.values(metric).map(spec => {
+    const a = spec.value(prev.total);
+    const b = spec.value(curr.total);
+    return '<article class="card"><h2>'+spec.label+'</h2><strong class="figure">'+fmt(spec.detail,b)+'</strong><p class="compare"><span class="previous">'+safeYear(base)+' · '+fmt(spec.detail,a)+'</span>'+change(b,a)+'</p></article>';
+  }).join(""));
+
+  const paired = pairData(base,compare);
+  const pairedTotals = paired.totals || {};
+  const baseTotal = pairedTotals[base] || {net:0};
+  const compareTotal = pairedTotals[compare] || {net:0};
+  const missingBase = Math.max(0,(prev.coverage.expected || 0) - (prev.coverage.files || 0));
+  const missingCompare = Math.max(0,(curr.coverage.expected || 0) - (curr.coverage.files || 0));
+  const noReferenceBase = prev.coverage.no_reference || 0;
+  const noReferenceCompare = curr.coverage.no_reference || 0;
+  const pairDays = paired.days || 0;
+  const firstBase = prev.coverage.first_ticket ? formatDate(prev.coverage.first_ticket) : "—";
+  const firstCompare = curr.coverage.first_ticket ? formatDate(curr.coverage.first_ticket) : "—";
+  set("coverage",
+    '<p><strong>Cobertura de caja.</strong> '+safeYear(base)+' comienza el '+firstBase+'; '+safeYear(compare)+' comienza el '+firstCompare+'. '
+    +'Faltan '+count.format(missingBase)+' días de lote en '+safeYear(base)+' y '+count.format(missingCompare)+' en '+safeYear(compare)+'. '
+    +'Hay '+count.format(noReferenceBase)+' días sin referencia en '+safeYear(base)+' y '+count.format(noReferenceCompare)+' en '+safeYear(compare)+'.</p>'
+    +'<p><strong>Ventas con referencia en ambos años.</strong> Tramo de '+count.format(pairDays)+' días: '
+    +euro.format(cash(compareTotal))+' en '+safeYear(compare)+' frente a '+euro.format(cash(baseTotal))+' en '+safeYear(base)
+    +' · '+change(cash(compareTotal),cash(baseTotal))+'.</p>'
+    +'<p>Los importes observados proceden de los tickets disponibles; su estado de referencia se informa por separado.</p>'
+  );
+
+  const hourly = Array.from({length:24},(_,hour) => hour).filter(hour =>
+    (prev.hours[hour] && prev.hours[hour].tickets) || (curr.hours[hour] && curr.hours[hour].tickets)
+  );
+  controls("month-buttons",months.map((label,i)=>({label,past:prev.months[i],now:curr.months[i]})),"months",base,compare);
+  controls("hour-buttons",hourly.map(i=>({label:String(i).padStart(2,"0")+":00",past:prev.hours[i],now:curr.hours[i]})),"hours",base,compare);
+
+  const ceiling = Math.max(1,...prev.slots.map(cash),...curr.slots.map(cash));
+  set("slots",slots.map(([name,time],i)=>{
+    const a=cash(prev.slots[i]);
+    const b=cash(curr.slots[i]);
+    return '<div class="slot"><div class="compare"><strong>'+escapeHTML(name)+'</strong><span class="previous">'+escapeHTML(time)+'</span>'+change(b,a)+'</div><div class="pair">'
+      +[a,b].map((value,n)=>'<div class="bar-line"><div class="track" aria-hidden="true"><i class="bar '+(n?"now":"")+'" style="width:'+Math.max(0,value/ceiling*100)+'%"></i></div><span aria-label="'+(n?compare:base)+' · '+euro.format(value)+'">'+euro.format(value)+'</span></div>').join("")
+      +'</div></div>';
+  }).join(""));
+
+  const compareSlot = cash(curr.slots[1]);
+  const baseSlot = cash(prev.slots[1]);
+  const compareShare = cash(curr.total) ? compareSlot / cash(curr.total) : null;
+  const compareGain = compareSlot - baseSlot;
+  const afternoonGain = cash(curr.slots[3]) - cash(prev.slots[3]);
+  set("slot-note",
+    '<strong>Media mañana</strong> representa el '+fmt(pct,compareShare)+' de las ventas de '+safeYear(compare)
+    +' y '+euro.format(compareGain)+' más que en '+safeYear(base)+'. '
+    +'<strong>La tarde</strong> aporta '+euro.format(afternoonGain)+' adicionales.'
+  );
+
+  const table = document.querySelector("#slot-table");
+  if (table) {
+    const head = table.querySelector("thead");
+    if (head) {
+      table.setAttribute("aria-label","Ventas por franja: "+base+" frente a "+compare);
+    }
+    const body = table.querySelector("tbody");
+    if (body) body.innerHTML=slots.map(([name,time],i)=>{
+      const a=prev.slots[i];
+      const b=curr.slots[i];
+      return '<tr><th scope="row">'+escapeHTML(name)+'<span class="slot-time">'+escapeHTML(time)+'</span></th><td>'+count.format(a.tickets)+' / '+count.format(b.tickets)+'</td><td>'+fmt(euro,average(a))+' / '+fmt(euro,average(b))+'</td></tr>';
+    }).join("");
+  }
+  set("method",
+    "Los importes se han calculado a partir de los tickets observados y las propinas se han descontado de las ventas. "
+    +"El corte de datos es "+formatDate(data.cutoff)+"; los tramos sin archivo o sin referencia se muestran por separado."
+  );
+};
+render();
 </script>
 </body>
 </html>
